@@ -1,0 +1,12 @@
+services:
+  reliquary:
+    container_name: reliquary
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.reliquary
+    ports:
+      - "10010:10010"
+      - "11010:11010"
+    restart: unless-stopped
