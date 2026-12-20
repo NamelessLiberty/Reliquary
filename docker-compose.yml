@@ -6,6 +6,8 @@ services:
       dockerfile: Dockerfile
     env_file:
       - .env.reliquary
+    volumes:
+      - ./reliquary.json:/app/reliquary.json
     ports:
       - "10010:10010"
       - "11010:11010"
