@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Agordoj de Reliquary",
+      "description": "Agordu preferojn por Reliquary.",
+      "empty": "Neniuj specifaj agordoj por Reliquary ankoraŭ estas agorditaj."
+    }
+  }
+}

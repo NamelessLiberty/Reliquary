@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "הגדרות Reliquary",
+      "description": "הגדר העדפות עבור Reliquary.",
+      "empty": "עדיין לא הוגדרו הגדרות ייעודיות עבור Reliquary."
+    }
+  }
+}

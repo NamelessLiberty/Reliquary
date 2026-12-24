@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary ਸੈਟਿੰਗਾਂ",
+      "description": "Reliquary ਲਈ ਤਰਜੀਹਾਂ ਕੌਂਫਿਗਰ ਕਰੋ।",
+      "empty": "ਅਜੇ ਤੱਕ ਕੋਈ Reliquary-ਵਿਸ਼ੇਸ਼ ਸੈਟਿੰਗਾਂ ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ।"
+    }
+  }
+}

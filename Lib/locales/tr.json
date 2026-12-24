@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary Ayarları",
+      "description": "Reliquary için tercihleri yapılandırın.",
+      "empty": "Henüz Reliquary uygulamasına özgü ayar yapılandırılmadı."
+    }
+  }
+}

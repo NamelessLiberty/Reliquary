@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary सेटिंग्ज",
+      "description": "Reliquary साठी प्राधान्ये कॉन्फिगर करा.",
+      "empty": "अद्याप कोणतीही Reliquary-विशिष्ट सेटिंग्ज कॉन्फिगर केलेली नाहीत."
+    }
+  }
+}

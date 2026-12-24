@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary の設定",
+      "description": "Reliquary の環境設定を構成します。",
+      "empty": "Reliquary 固有の設定はまだ構成されていません。"
+    }
+  }
+}

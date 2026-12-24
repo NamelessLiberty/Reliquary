@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary அமைப்புகள்",
+      "description": "Reliquary க்கான விருப்பத்தேர்வுகளை உள்ளமைக்கவும்.",
+      "empty": "Reliquary-க்குரிய அமைப்புகள் எதுவும் இன்னும் உள்ளமைக்கப்படவில்லை."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Cài đặt Reliquary",
+      "description": "Cấu hình tùy chọn cho Reliquary.",
+      "empty": "Chưa cấu hình cài đặt riêng cho Reliquary."
+    }
+  }
+}

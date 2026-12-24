@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Налады Reliquary",
+      "description": "Наладзьце параметры для Reliquary.",
+      "empty": "Спецыяльныя налады для Reliquary яшчэ не сканфігураваны."
+    }
+  }
+}

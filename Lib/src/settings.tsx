@@ -3,16 +3,18 @@
 import * as React from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, IconBell, IconSettings } from "@NamelessLiberty/hephaestus"
 import { AppNotificationsSettings, type AppSettingsTab } from "@NamelessLiberty/eleuthia-lib/react"
+import { useReliquaryI18n } from "./i18n"
 
 function ReliquaryGeneralSettings() {
+  const { t } = useReliquaryI18n()
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Reliquary Settings</CardTitle>
-        <CardDescription>Configure preferences for Reliquary.</CardDescription>
+        <CardTitle>{t("settings.title")}</CardTitle>
+        <CardDescription>{t("settings.description")}</CardDescription>
       </CardHeader>
-      <CardContent className="text-sm text-muted-foreground">
-        No Reliquary-specific settings configured yet.
+      <CardContent>
+        <p className="text-muted-foreground">{t("settings.empty")}</p>
       </CardContent>
     </Card>
   )

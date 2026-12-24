@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary সেটিংস",
+      "description": "Reliquary-এর পছন্দসমূহ কনফিগার করুন।",
+      "empty": "এখনও Reliquary-নির্দিষ্ট কোনো সেটিংস কনফিগার করা হয়নি।"
+    }
+  }
+}

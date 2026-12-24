@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "تنظیمات Reliquary",
+      "description": "تنظیم ترجیحات برای Reliquary.",
+      "empty": "هنوز تنظیمات اختصاصی برای Reliquary پیکربندی نشده است."
+    }
+  }
+}

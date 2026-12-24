@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "إعدادات Reliquary",
+      "description": "اضبط تفضيلات Reliquary.",
+      "empty": "مفيش إعدادات خاصة بـ Reliquary مضبوطة لحد دلوقتي."
+    }
+  }
+}

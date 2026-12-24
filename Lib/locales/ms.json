@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Tetapan Reliquary",
+      "description": "Konfigurasikan keutamaan untuk Reliquary.",
+      "empty": "Tiada tetapan khusus Reliquary dikonfigurasikan lagi."
+    }
+  }
+}

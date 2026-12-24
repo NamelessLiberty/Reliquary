@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary-Einstellungen",
+      "description": "Einstellungen für Reliquary konfigurieren.",
+      "empty": "Noch keine spezifischen Einstellungen für Reliquary konfiguriert."
+    }
+  }
+}

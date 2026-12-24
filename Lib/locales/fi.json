@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Sovelluksen Reliquary asetukset",
+      "description": "Määritä sovelluksen Reliquary asetukset.",
+      "empty": "Sovellukselle Reliquary ei ole vielä määritetty omia asetuksia."
+    }
+  }
+}

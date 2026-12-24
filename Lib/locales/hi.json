@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary सेटिंग्स",
+      "description": "Reliquary के लिए प्राथमिकताएं कॉन्फ़िगर करें।",
+      "empty": "अभी तक Reliquary-विशिष्ट कोई सेटिंग कॉन्फ़िगर नहीं की गई है।"
+    }
+  }
+}

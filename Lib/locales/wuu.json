@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Reliquary 设置",
+      "description": "配置 Reliquary 个偏好设置。",
+      "empty": "还呒没配置 Reliquary 专属设置。"
+    }
+  }
+}

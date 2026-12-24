@@ -1,0 +1,9 @@
+{
+  "reliquary": {
+    "settings": {
+      "title": "Nastavenia Reliquary",
+      "description": "Nakonfigurujte predvoľby pre Reliquary.",
+      "empty": "Zatiaľ nie sú nakonfigurované žiadne špecifické nastavenia pre Reliquary."
+    }
+  }
+}
