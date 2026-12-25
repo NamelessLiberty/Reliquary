@@ -7,8 +7,9 @@ services:
     env_file:
       - .env.reliquary
     volumes:
-      - ./reliquary.json:/app/reliquary.json
+      - ./reliquary.json:/app/reliquary.json:ro
     ports:
-      - "10010:10010"
-      - "11010:11010"
+      # Bound to loopback; use a reverse proxy on the host or shared network for external access.
+      - "127.0.0.1:10010:10010"
+      - "127.0.0.1:11010:11010"
     restart: unless-stopped
