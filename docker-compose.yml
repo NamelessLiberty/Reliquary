@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
     env_file:
-      - .env.reliquary
+      - Elysia/.env
     volumes:
       - ./reliquary.json:/app/reliquary.json:ro
     ports:
