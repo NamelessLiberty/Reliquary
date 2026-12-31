@@ -1,6 +1,6 @@
 services:
   reliquary:
-    container_name: reliquary
+    container_name: ${COMPOSE_CONTAINER_PREFIX:-}reliquary
     build:
       context: .
       dockerfile: Dockerfile
