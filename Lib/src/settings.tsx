@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { fetchWithAuthRefresh } from "@NamelessLiberty/eleuthia-lib/auth-fetch"
 import {
   Badge,
   Button,
@@ -47,7 +48,7 @@ interface ActiveLockItem {
 }
 
 async function relSettingsFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/elysia${path}`, {
+  const res = await fetchWithAuthRefresh(`/elysia${path}`, {
     ...init,
     credentials: "include",
     headers: {

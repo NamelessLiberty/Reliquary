@@ -1,3 +1,4 @@
+import { createAuthFetch } from "@NamelessLiberty/eleuthia-lib/auth-fetch"
 import { evaluateExpression, resolveBindingValue, resolveTemplateString } from "./expression-ast"
 import {
   ReliquarySecurityError,
@@ -93,7 +94,8 @@ export async function executeReliquaryQuery(
   const bodyPayload = hasBody ? interpolateBody(query.bodyTemplate, scope) : undefined
 
   try {
-    const res = await fetch(url, {
+    const authFetch = createAuthFetch({ baseUrl })
+    const res = await authFetch(url, {
       method: query.method,
       credentials: "include",
       headers: {

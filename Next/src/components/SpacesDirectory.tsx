@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { fetchWithAuthRefresh } from "@NamelessLiberty/eleuthia-lib/auth-fetch"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import {
@@ -61,7 +62,7 @@ interface SpaceSummary {
 }
 
 async function relFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/elysia${path}`, {
+  const res = await fetchWithAuthRefresh(`/elysia${path}`, {
     ...init,
     credentials: "include",
     headers: {

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { fetchWithAuthRefresh } from "@NamelessLiberty/eleuthia-lib/auth-fetch"
 import { usePathname } from "next/navigation"
 import {
   IconBook,
@@ -100,7 +101,7 @@ export function ReliquarySidebarSync() {
 
   React.useEffect(() => {
     let cancelled = false
-    void fetch("/elysia/reliquary/spaces", {
+    void fetchWithAuthRefresh("/elysia/reliquary/spaces", {
       credentials: "include",
       headers: { "x-target-app": "reliquary" },
     })
@@ -122,7 +123,7 @@ export function ReliquarySidebarSync() {
       return
     }
     let cancelled = false
-    void fetch(`/elysia/reliquary/spaces/${encodeURIComponent(activeSpaceSlug)}`, {
+    void fetchWithAuthRefresh(`/elysia/reliquary/spaces/${encodeURIComponent(activeSpaceSlug)}`, {
       credentials: "include",
       headers: { "x-target-app": "reliquary" },
     })
