@@ -6,8 +6,19 @@ services:
       dockerfile: Dockerfile
       additional_contexts:
         shared: ../packages/shared
-        eleuthia-lib: ../Eleuthia/Lib
         hephaestus: ../Hephaestus
+        eleuthia-lib: ../Eleuthia/Lib
+        akaromi-lib: ../Akaromi/Lib
+        amadeus-lib: ../Amadeus/Lib
+        apertune-lib: ../Apertune/Lib
+        astra-lib: ../Astra/Lib
+        borealis-lib: ../Borealis/Lib
+        kiroshi-lib: ../Kiroshi/Lib
+        lynx-lib: ../Lynx/Lib
+        minerva-lib: ../Minerva/Lib
+        nyxis-lib: ../Nyxis/Lib
+        spica-lib: ../Spica/Lib
+        vex-lib: ../Vex/Lib
     env_file:
       - Elysia/.env
     volumes:

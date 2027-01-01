@@ -1,12 +1,94 @@
 // use prisma-8
 
-model Items {
+model AppConfig {
   id        String   @id @map("_id")
-  ownerId   String
-  name      String
-  updatedAt DateTime @onUpdate(now())
-  createdAt DateTime @onCreate(now())
+  settings  Json?
+  updatedAt DateTime @onCreate(now())
+
+  @@map("config")
+}
+
+model ReliquarySpace {
+  id          String   @id @map("_id")
+  slug        String   @unique
+  title       String
+  description String?
+  icon        String?
+  category    String
+  tags        Json?
+  visibility  String
+  ownerId     String
+  sidebarTree Json?
+  rootPageId  String?
+  createdAt   DateTime @onCreate(now())
+  updatedAt   DateTime @onUpdate(now())
 
   @@index([ownerId])
-  @@map("items")
+  @@index([visibility])
+  @@map("reliquary_spaces")
+}
+
+model ReliquarySpaceMember {
+  id        String   @id @map("_id")
+  spaceId   String
+  userId    String
+  role      String
+  addedById String
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onUpdate(now())
+
+  @@unique([spaceId, userId])
+  @@index([userId])
+  @@index([spaceId])
+  @@map("reliquary_space_members")
+}
+
+model ReliquaryPage {
+  id              String    @id @map("_id")
+  spaceId         String
+  slug            String
+  title           String
+  icon            String?
+  schema          Json
+  version         Int
+  createdByUserId String
+  updatedByUserId String
+  lockedByUserId  String?
+  lockExpiresAt   DateTime?
+  createdAt       DateTime  @onCreate(now())
+  updatedAt       DateTime  @onUpdate(now())
+
+  @@unique([spaceId, slug])
+  @@index([spaceId])
+  @@index([lockedByUserId])
+  @@map("reliquary_pages")
+}
+
+model ReliquaryPageSnapshot {
+  id              String   @id @map("_id")
+  pageId          String
+  spaceId         String
+  version         Int
+  label           String?
+  schema          Json
+  createdByUserId String
+  createdAt       DateTime @onCreate(now())
+
+  @@index([pageId, version])
+  @@index([spaceId])
+  @@map("reliquary_page_snapshots")
+}
+
+model ReliquaryUserMeta {
+  id                 String   @id @map("_id")
+  userId             String   @unique
+  bookmarks          Json?
+  recentVisits       Json?
+  defaultEditSubMode String?
+  inspectorSide      String?
+  showBindingBadges  Boolean?
+  defaultLocale      String?
+  updatedAt          DateTime @onUpdate(now())
+
+  @@map("reliquary_user_meta")
 }

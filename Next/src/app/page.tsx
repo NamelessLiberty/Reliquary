@@ -1,3 +1,10 @@
+import { Suspense } from "react"
+import { SpacesDirectory } from "../components/SpacesDirectory"
+
 export default function Home() {
-  return <div className="flex-1" />
+  return (
+    <Suspense>
+      <SpacesDirectory />
+    </Suspense>
+  )
 }

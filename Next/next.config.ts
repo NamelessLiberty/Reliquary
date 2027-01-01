@@ -27,7 +27,22 @@ const publicAppConfig = {
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  transpilePackages: ["@NamelessLiberty/hephaestus", "@NamelessLiberty/reliquary-lib"],
+  transpilePackages: [
+    "@NamelessLiberty/hephaestus",
+    "@NamelessLiberty/reliquary-lib",
+    "@NamelessLiberty/akaromi-lib",
+    "@NamelessLiberty/amadeus-lib",
+    "@NamelessLiberty/apertune-lib",
+    "@NamelessLiberty/astra-lib",
+    "@NamelessLiberty/borealis-lib",
+    "@NamelessLiberty/eleuthia-lib",
+    "@NamelessLiberty/kiroshi-lib",
+    "@NamelessLiberty/lynx-lib",
+    "@NamelessLiberty/minerva-lib",
+    "@NamelessLiberty/nyxis-lib",
+    "@NamelessLiberty/spica-lib",
+    "@NamelessLiberty/vex-lib",
+  ],
   typescript: { ignoreBuildErrors: true },
   cacheComponents: true,
   partialPrefetching: true,

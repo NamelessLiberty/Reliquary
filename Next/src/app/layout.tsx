@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { AppMenu, UserMenu } from "@NamelessLiberty/eleuthia-lib/react"
 import { AppSidebar, AppSidebarProvider, LanguageProvider, SidebarInset, ThemeProvider } from "@NamelessLiberty/hephaestus"
 import { AppProviders } from "../components/app-providers"
+import { ReliquarySidebarSync } from "../components/ReliquarySidebarSync"
 import { publicAppConfig } from "../config/app"
 import { sidebarConfig } from "../config/sidebar"
 import "./globals.css"
@@ -41,19 +42,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className="h-full font-sans antialiased"
     >
-      <body className="flex min-h-full w-full flex-col">
+      <body className="flex h-dvh w-full flex-col overflow-hidden">
         <ThemeProvider defaultTheme={publicAppConfig.ui.defaultTheme}>
           <LanguageProvider defaultLocale={publicAppConfig.ui.defaultLocale}>
             <AppProviders isDev={(process.env.BUN_ENV ?? process.env.NODE_ENV) === "development"}>
-              <AppSidebarProvider initialConfig={sidebarConfig}>
+              <AppSidebarProvider initialConfig={sidebarConfig} className="min-h-0 flex-1 overflow-hidden">
                 <Suspense>
+                  <ReliquarySidebarSync />
                   <AppSidebar
                     header={<AppMenu currentAppId={publicAppConfig.id} />}
                     footer={<UserMenu />}
                     hiddenRoutes={publicAppConfig.ui.hiddenSidebarRoutes}
                   />
                 </Suspense>
-                <SidebarInset className="min-w-0 w-full flex-1">{children}</SidebarInset>
+                <SidebarInset className="min-h-0 min-w-0 w-full flex-1">{children}</SidebarInset>
               </AppSidebarProvider>
             </AppProviders>
           </LanguageProvider>

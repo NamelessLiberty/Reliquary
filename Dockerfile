@@ -4,15 +4,36 @@ WORKDIR /app
 COPY reliquary.json ./
 COPY --from=shared . /packages/shared
 RUN rm -rf /packages/shared/node_modules
-COPY --from=eleuthia-lib . /packages/eleuthia-lib
 COPY --from=hephaestus . /packages/hephaestus
 RUN rm -rf /packages/hephaestus/node_modules /packages/hephaestus/.git
+COPY --from=eleuthia-lib . /packages/eleuthia-lib
+COPY --from=akaromi-lib . /packages/akaromi-lib
+COPY --from=amadeus-lib . /packages/amadeus-lib
+COPY --from=apertune-lib . /packages/apertune-lib
+COPY --from=astra-lib . /packages/astra-lib
+COPY --from=borealis-lib . /packages/borealis-lib
+COPY --from=kiroshi-lib . /packages/kiroshi-lib
+COPY --from=lynx-lib . /packages/lynx-lib
+COPY --from=minerva-lib . /packages/minerva-lib
+COPY --from=nyxis-lib . /packages/nyxis-lib
+COPY --from=spica-lib . /packages/spica-lib
+COPY --from=vex-lib . /packages/vex-lib
 COPY Lib ./Lib
 COPY Elysia/package.json ./Elysia/
 COPY Next/package.json ./Next/
 
 # Note: package.json dependencies are rewritten to file:/packages/* above without lockfiles copied, so --frozen-lockfile is not applied here.
-RUN --mount=type=cache,target=/root/.bun/install/cache apk add --no-cache git && bun -e "const p=await Bun.file('Elysia/package.json').json(); p.dependencies['@namelessliberty/shared']='file:/packages/shared'; await Bun.write('Elysia/package.json', JSON.stringify(p,null,2)); const n=await Bun.file('Next/package.json').json(); n.dependencies['@NamelessLiberty/eleuthia-lib']='file:/packages/eleuthia-lib'; n.dependencies['@NamelessLiberty/reliquary-lib']='file:/app/Lib'; n.dependencies['@NamelessLiberty/hephaestus']='file:/packages/hephaestus'; await Bun.write('Next/package.json', JSON.stringify(n,null,2));" && bun install --cwd Elysia && bun install --cwd Next
+RUN --mount=type=cache,target=/root/.bun/install/cache apk add --no-cache git && bun -e "\
+const p = await Bun.file('Elysia/package.json').json(); \
+p.dependencies['@namelessliberty/shared'] = 'file:/packages/shared'; \
+await Bun.write('Elysia/package.json', JSON.stringify(p, null, 2)); \
+const n = await Bun.file('Next/package.json').json(); \
+n.dependencies['@NamelessLiberty/hephaestus'] = 'file:/packages/hephaestus'; \
+n.dependencies['@NamelessLiberty/reliquary-lib'] = 'file:/app/Lib'; \
+for (const app of ['eleuthia','akaromi','amadeus','apertune','astra','borealis','kiroshi','lynx','minerva','nyxis','spica','vex']) { \
+  n.dependencies['@NamelessLiberty/' + app + '-lib'] = 'file:/packages/' + app + '-lib'; \
+} \
+await Bun.write('Next/package.json', JSON.stringify(n, null, 2));" && bun install --cwd Elysia && bun install --cwd Next
 
 COPY Elysia ./Elysia
 COPY Next ./Next

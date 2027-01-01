@@ -23,6 +23,9 @@ import { sessionPlugin } from "./libs/session.ts"
 import { appRbacModels, syncAppRoles } from "./libs/rbac.ts"
 import { mongoDb } from "./libs/prisma/db.ts"
 import { redis } from "./libs/redis/index.ts"
+import { spacesRoutes } from "./routes/spaces.ts"
+import { pagesRoutes } from "./routes/pages.ts"
+import { settingsRoutes } from "./routes/settings.ts"
 
 const serverLogger = logger.getChild("Elysia")
 
@@ -139,6 +142,9 @@ export const app = new Elysia({ name: defaultsConfig.name, abortSignal: true, st
     .use(sessionPlugin)
     .use(assets.plugin)
     .model(appRbacModels)
+    .use(spacesRoutes)
+    .use(pagesRoutes)
+    .use(settingsRoutes)
     .get(
         "/example",
         {

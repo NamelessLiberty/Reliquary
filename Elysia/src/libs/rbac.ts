@@ -12,12 +12,20 @@ const rbacLogger = logger.getChild("rbac")
 
 export const APP_PERMISSIONS: PermissionDefinition[] = [
     {
-        id: `${defaultsConfig.id}.items.read`,
-        description: `View items in ${defaultsConfig.name}`,
+        id: `${defaultsConfig.id}.spaces.read`,
+        description: "View Reliquary spaces and pages",
     },
     {
-        id: `${defaultsConfig.id}.items.write`,
-        description: `Create and edit items in ${defaultsConfig.name}`,
+        id: `${defaultsConfig.id}.spaces.write`,
+        description: "Create and edit Reliquary spaces and pages",
+    },
+    {
+        id: `${defaultsConfig.id}.spaces.manage`,
+        description: "Manage collaborators, visibility, locks, and deletion in Reliquary",
+    },
+    {
+        id: `${defaultsConfig.id}.admin`,
+        description: "Full Reliquary administration",
     },
 ]
 
@@ -25,14 +33,20 @@ export const APP_ROLES: RoleDefinition[] = [
     {
         id: `${defaultsConfig.name}-user`,
         appId: defaultsConfig.id,
-        description: "Standard user access",
-        permissions: [`${defaultsConfig.id}.items.read`],
+        description: "Standard Reliquary user (read + own spaces)",
+        permissions: [`${defaultsConfig.id}.spaces.read`, `${defaultsConfig.id}.spaces.write`],
+    },
+    {
+        id: `${defaultsConfig.name}-editor`,
+        appId: defaultsConfig.id,
+        description: "Reliquary editor",
+        permissions: [`${defaultsConfig.id}.spaces.read`, `${defaultsConfig.id}.spaces.write`],
     },
     {
         id: `${defaultsConfig.name}-admin`,
         appId: defaultsConfig.id,
-        description: "App administrator",
-        permissions: [`${defaultsConfig.id}.items.*`],
+        description: "Reliquary administrator",
+        permissions: [`${defaultsConfig.id}.*`],
     },
 ]
 
@@ -42,9 +56,6 @@ export const appRbacModels = buildRbacModelSchemas({
     roles: APP_ROLES,
 })
 
-/**
- * Syncs this app's role definitions to Eleuthia on startup via HMAC-signed peer RPC.
- */
 export async function syncAppRoles(delaysMs?: readonly number[]): Promise<void> {
     await syncRolesToEleuthia({
         appId: defaultsConfig.id,

@@ -4,8 +4,28 @@
   "target": "mongo",
   "profileHash": "67feb08173c52ded68d78fc12ab21d028c4bb9a0b90d162f518e67a8bad4c589",
   "roots": {
-    "items": {
-      "model": "Items",
+    "config": {
+      "model": "AppConfig",
+      "namespace": "unbound"
+    },
+    "reliquary_page_snapshots": {
+      "model": "ReliquaryPageSnapshot",
+      "namespace": "unbound"
+    },
+    "reliquary_pages": {
+      "model": "ReliquaryPage",
+      "namespace": "unbound"
+    },
+    "reliquary_space_members": {
+      "model": "ReliquarySpaceMember",
+      "namespace": "unbound"
+    },
+    "reliquary_spaces": {
+      "model": "ReliquarySpace",
+      "namespace": "unbound"
+    },
+    "reliquary_user_meta": {
+      "model": "ReliquaryUserMeta",
       "namespace": "unbound"
     }
   },
@@ -13,8 +33,425 @@
     "namespaces": {
       "unbound": {
         "models": {
-          "Items": {
+          "AppConfig": {
             "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "settings": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "config",
+              "fields": {
+                "id": {
+                  "field": "_id"
+                },
+                "settings": {
+                  "field": "settings"
+                },
+                "updatedAt": {
+                  "field": "updatedAt"
+                }
+              }
+            }
+          },
+          "ReliquaryPage": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdByUserId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "icon": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "lockExpiresAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "lockedByUserId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "schema": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "spaceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedByUserId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "version": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/int32@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "reliquary_pages",
+              "fields": {
+                "createdAt": {
+                  "field": "createdAt"
+                },
+                "createdByUserId": {
+                  "field": "createdByUserId"
+                },
+                "icon": {
+                  "field": "icon"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "lockExpiresAt": {
+                  "field": "lockExpiresAt"
+                },
+                "lockedByUserId": {
+                  "field": "lockedByUserId"
+                },
+                "schema": {
+                  "field": "schema"
+                },
+                "slug": {
+                  "field": "slug"
+                },
+                "spaceId": {
+                  "field": "spaceId"
+                },
+                "title": {
+                  "field": "title"
+                },
+                "updatedAt": {
+                  "field": "updatedAt"
+                },
+                "updatedByUserId": {
+                  "field": "updatedByUserId"
+                },
+                "version": {
+                  "field": "version"
+                }
+              }
+            }
+          },
+          "ReliquaryPageSnapshot": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdByUserId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "label": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "pageId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "schema": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "spaceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "version": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/int32@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "reliquary_page_snapshots",
+              "fields": {
+                "createdAt": {
+                  "field": "createdAt"
+                },
+                "createdByUserId": {
+                  "field": "createdByUserId"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "label": {
+                  "field": "label"
+                },
+                "pageId": {
+                  "field": "pageId"
+                },
+                "schema": {
+                  "field": "schema"
+                },
+                "spaceId": {
+                  "field": "spaceId"
+                },
+                "version": {
+                  "field": "version"
+                }
+              }
+            }
+          },
+          "ReliquarySpace": {
+            "fields": {
+              "category": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "description": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "icon": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "ownerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "rootPageId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "sidebarTree": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "tags": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "visibility": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "reliquary_spaces",
+              "fields": {
+                "category": {
+                  "field": "category"
+                },
+                "createdAt": {
+                  "field": "createdAt"
+                },
+                "description": {
+                  "field": "description"
+                },
+                "icon": {
+                  "field": "icon"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "ownerId": {
+                  "field": "ownerId"
+                },
+                "rootPageId": {
+                  "field": "rootPageId"
+                },
+                "sidebarTree": {
+                  "field": "sidebarTree"
+                },
+                "slug": {
+                  "field": "slug"
+                },
+                "tags": {
+                  "field": "tags"
+                },
+                "title": {
+                  "field": "title"
+                },
+                "updatedAt": {
+                  "field": "updatedAt"
+                },
+                "visibility": {
+                  "field": "visibility"
+                }
+              }
+            }
+          },
+          "ReliquarySpaceMember": {
+            "fields": {
+              "addedById": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -29,14 +466,14 @@
                   "kind": "scalar"
                 }
               },
-              "name": {
+              "role": {
                 "nullable": false,
                 "type": {
                   "codecId": "mongo/string@1",
                   "kind": "scalar"
                 }
               },
-              "ownerId": {
+              "spaceId": {
                 "nullable": false,
                 "type": {
                   "codecId": "mongo/string@1",
@@ -49,26 +486,139 @@
                   "codecId": "mongo/date@1",
                   "kind": "scalar"
                 }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {},
             "storage": {
-              "collection": "items",
+              "collection": "reliquary_space_members",
               "fields": {
+                "addedById": {
+                  "field": "addedById"
+                },
                 "createdAt": {
                   "field": "createdAt"
                 },
                 "id": {
                   "field": "_id"
                 },
-                "name": {
-                  "field": "name"
+                "role": {
+                  "field": "role"
                 },
-                "ownerId": {
-                  "field": "ownerId"
+                "spaceId": {
+                  "field": "spaceId"
                 },
                 "updatedAt": {
                   "field": "updatedAt"
+                },
+                "userId": {
+                  "field": "userId"
+                }
+              }
+            }
+          },
+          "ReliquaryUserMeta": {
+            "fields": {
+              "bookmarks": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "defaultEditSubMode": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "defaultLocale": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "inspectorSide": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "recentVisits": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "showBindingBadges": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/date@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "reliquary_user_meta",
+              "fields": {
+                "bookmarks": {
+                  "field": "bookmarks"
+                },
+                "defaultEditSubMode": {
+                  "field": "defaultEditSubMode"
+                },
+                "defaultLocale": {
+                  "field": "defaultLocale"
+                },
+                "id": {
+                  "field": "_id"
+                },
+                "inspectorSide": {
+                  "field": "inspectorSide"
+                },
+                "recentVisits": {
+                  "field": "recentVisits"
+                },
+                "showBindingBadges": {
+                  "field": "showBindingBadges"
+                },
+                "updatedAt": {
+                  "field": "updatedAt"
+                },
+                "userId": {
+                  "field": "userId"
                 }
               }
             }
@@ -82,17 +632,67 @@
       "unbound": {
         "entries": {
           "collection": {
-            "items": {
+            "config": {
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "settings": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "updatedAt"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "reliquary_page_snapshots": {
               "indexes": [
                 {
                   "keys": [
                     {
                       "direction": 1,
-                      "field": "ownerId"
+                      "field": "pageId"
+                    },
+                    {
+                      "direction": 1,
+                      "field": "version"
                     }
                   ],
                   "kind": "mongo-index",
-                  "name": "ownerId_1"
+                  "name": "pageId_1_version_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "spaceId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "spaceId_1"
                 }
               ],
               "kind": "mongo-collection",
@@ -107,22 +707,458 @@
                     "createdAt": {
                       "bsonType": "date"
                     },
-                    "name": {
+                    "createdByUserId": {
                       "bsonType": "string"
                     },
-                    "ownerId": {
+                    "label": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "pageId": {
                       "bsonType": "string"
                     },
-                    "updatedAt": {
-                      "bsonType": "date"
+                    "schema": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "spaceId": {
+                      "bsonType": "string"
+                    },
+                    "version": {
+                      "bsonType": "int"
                     }
                   },
                   "required": [
                     "_id",
                     "createdAt",
-                    "name",
+                    "createdByUserId",
+                    "pageId",
+                    "schema",
+                    "spaceId",
+                    "version"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "reliquary_pages": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "lockedByUserId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "lockedByUserId_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "spaceId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "spaceId_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "spaceId"
+                    },
+                    {
+                      "direction": 1,
+                      "field": "slug"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "spaceId_1_slug_1",
+                  "unique": true
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "createdByUserId": {
+                      "bsonType": "string"
+                    },
+                    "icon": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "lockExpiresAt": {
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
+                    },
+                    "lockedByUserId": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "schema": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "slug": {
+                      "bsonType": "string"
+                    },
+                    "spaceId": {
+                      "bsonType": "string"
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "updatedByUserId": {
+                      "bsonType": "string"
+                    },
+                    "version": {
+                      "bsonType": "int"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "createdAt",
+                    "createdByUserId",
+                    "schema",
+                    "slug",
+                    "spaceId",
+                    "title",
+                    "updatedAt",
+                    "updatedByUserId",
+                    "version"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "reliquary_space_members": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "spaceId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "spaceId_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "spaceId"
+                    },
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "spaceId_1_userId_1",
+                  "unique": true
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "userId_1"
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "addedById": {
+                      "bsonType": "string"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "role": {
+                      "bsonType": "string"
+                    },
+                    "spaceId": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "addedById",
+                    "createdAt",
+                    "role",
+                    "spaceId",
+                    "updatedAt",
+                    "userId"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "reliquary_spaces": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "ownerId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "ownerId_1"
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "slug"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "slug_1",
+                  "unique": true
+                },
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "visibility"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "visibility_1"
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "category": {
+                      "bsonType": "string"
+                    },
+                    "createdAt": {
+                      "bsonType": "date"
+                    },
+                    "description": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "icon": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "ownerId": {
+                      "bsonType": "string"
+                    },
+                    "rootPageId": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "sidebarTree": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "slug": {
+                      "bsonType": "string"
+                    },
+                    "tags": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "title": {
+                      "bsonType": "string"
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "visibility": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "category",
+                    "createdAt",
                     "ownerId",
-                    "updatedAt"
+                    "slug",
+                    "title",
+                    "updatedAt",
+                    "visibility"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "reliquary_user_meta": {
+              "indexes": [
+                {
+                  "keys": [
+                    {
+                      "direction": 1,
+                      "field": "userId"
+                    }
+                  ],
+                  "kind": "mongo-index",
+                  "name": "userId_1",
+                  "unique": true
+                }
+              ],
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "bookmarks": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "defaultEditSubMode": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "defaultLocale": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "inspectorSide": {
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "recentVisits": {
+                      "bsonType": [
+                        "object",
+                        "array",
+                        "string",
+                        "double",
+                        "int",
+                        "long",
+                        "bool",
+                        "null"
+                      ]
+                    },
+                    "showBindingBadges": {
+                      "bsonType": [
+                        "null",
+                        "bool"
+                      ]
+                    },
+                    "updatedAt": {
+                      "bsonType": "date"
+                    },
+                    "userId": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "updatedAt",
+                    "userId"
                   ]
                 },
                 "kind": "mongo-validator",
@@ -136,10 +1172,10 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "a7d461c515d639c6fb0be1e45b31da090c0faedce0919ef40fa41c1f36250097"
+    "storageHash": "abf8cee977f24128d27ad17b441199bf53f81a2e0d87852be97947fb96dc19b8"
   },
   "execution": {
-    "executionHash": "d868e1dfa7ab4156bb69eb70a9611aefd87fc838c3f852daed145cbf98a1ebee",
+    "executionHash": "a1fc908d04e6ec582c1ba829e6b5762f498bd575a062d86f1aabf13d92d18b5e",
     "mutations": {
       "defaults": [
         {
@@ -148,7 +1184,29 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "items",
+            "entry": "config",
+            "field": "updatedAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_page_snapshots",
+            "field": "createdAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_pages",
             "field": "createdAt",
             "namespace": "unbound"
           }
@@ -159,7 +1217,62 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "items",
+            "entry": "reliquary_pages",
+            "field": "updatedAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_space_members",
+            "field": "createdAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_space_members",
+            "field": "updatedAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_spaces",
+            "field": "createdAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_spaces",
+            "field": "updatedAt",
+            "namespace": "unbound"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "reliquary_user_meta",
             "field": "updatedAt",
             "namespace": "unbound"
           }

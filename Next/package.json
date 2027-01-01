@@ -14,7 +14,18 @@
     "react-dom": "19.3.1",
     "@NamelessLiberty/hephaestus": "github:NamelessLiberty/Hephaestus",
     "@NamelessLiberty/eleuthia-lib": "workspace:*",
-    "@NamelessLiberty/reliquary-lib": "workspace:*"
+    "@NamelessLiberty/reliquary-lib": "workspace:*",
+    "@NamelessLiberty/akaromi-lib": "workspace:*",
+    "@NamelessLiberty/amadeus-lib": "workspace:*",
+    "@NamelessLiberty/apertune-lib": "workspace:*",
+    "@NamelessLiberty/astra-lib": "workspace:*",
+    "@NamelessLiberty/borealis-lib": "workspace:*",
+    "@NamelessLiberty/kiroshi-lib": "workspace:*",
+    "@NamelessLiberty/lynx-lib": "workspace:*",
+    "@NamelessLiberty/minerva-lib": "workspace:*",
+    "@NamelessLiberty/nyxis-lib": "workspace:*",
+    "@NamelessLiberty/spica-lib": "workspace:*",
+    "@NamelessLiberty/vex-lib": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

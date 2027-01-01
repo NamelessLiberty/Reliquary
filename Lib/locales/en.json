@@ -2,8 +2,16 @@
   "reliquary": {
     "settings": {
       "title": "Reliquary Settings",
-      "description": "Configure preferences for Reliquary.",
+      "description": "Configure editor preferences, active locks, and notifications for Reliquary.",
       "empty": "No Reliquary-specific settings configured yet."
+    },
+    "editor": {
+      "edit": "Edit",
+      "build": "Build",
+      "interact": "Interact",
+      "save": "Save",
+      "discard": "Discard",
+      "unsaved": "Unsaved"
     }
   }
 }
